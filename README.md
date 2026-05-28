@@ -2,7 +2,7 @@
 
 Upload a contract and get a structured risk analysis with severity levels, clause references, and suggested redlines. Powered by the [GC AI API](https://docs.gc.ai/api-reference/introduction).
 
-![Contract Risk Heatmap screenshot](https://docs.gc.ai/images/demo-heatmap-results.png)
+<img width="1600" height="2400" alt="image" src="https://github.com/user-attachments/assets/de119330-22d5-436c-bfd3-1100e9595c22" />
 
 ## Quick start
 
