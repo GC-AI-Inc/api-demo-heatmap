@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
 import { validateApiKey, uploadFile, analyzeContract } from "./api";
 import type { ContractRisk } from "./api";
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url,
+).toString();
 
 // ---------------------------------------------------------------------------
 // FileUpload
@@ -81,15 +89,7 @@ function FileUpload({
 // ---------------------------------------------------------------------------
 
 function DocumentPreview({ file }: { file: File }) {
-  const [blobUrl, setBlobUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    const url = URL.createObjectURL(file);
-    setBlobUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
-
-  if (!blobUrl) return null;
+  const [numPages, setNumPages] = useState(0);
 
   return (
     <div className="w-full overflow-hidden rounded-lg border border-border-light bg-card shadow-sm">
@@ -99,11 +99,13 @@ function DocumentPreview({ file }: { file: File }) {
           {(file.size / 1024).toFixed(0)} KB
         </span>
       </div>
-      <iframe
-        src={`${blobUrl}#toolbar=0&navpanes=0&zoom=page-width`}
-        className="h-72 w-full"
-        title={file.name}
-      />
+      <div className="max-h-96 overflow-y-auto">
+        <Document file={file} onLoadSuccess={({ numPages: n }) => setNumPages(n)}>
+          {Array.from({ length: numPages }, (_, i) => (
+            <Page key={i + 1} pageNumber={i + 1} width={700} />
+          ))}
+        </Document>
+      </div>
     </div>
   );
 }
