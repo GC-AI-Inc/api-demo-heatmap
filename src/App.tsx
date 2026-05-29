@@ -5,10 +5,7 @@ import "react-pdf/dist/Page/TextLayer.css";
 import { validateApiKey, uploadFile, analyzeContract } from "./api";
 import type { ContractRisk } from "./api";
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url,
-).toString();
+pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 // ---------------------------------------------------------------------------
 // FileUpload
