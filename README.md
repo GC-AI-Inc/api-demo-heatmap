@@ -7,8 +7,8 @@ Upload a contract and get a structured risk analysis with severity levels, claus
 ## Quick start
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173), paste your GC AI API key, and drop a contract PDF.
